@@ -573,4 +573,41 @@ describe("Chat Handler - Permission Mode Tests", () => {
       expect(capturedController).toBeInstanceOf(AbortController);
     });
   });
+
+  describe("appendSystemPrompt Parameter Handling", () => {
+    it("should pass appendSystemPrompt to Claude SDK options", async () => {
+      const chatRequest: ChatRequest = {
+        message: "まーの純粋な発話",
+        requestId: "test-append-system",
+        appendSystemPrompt: "[interaction_context]\nphase=chat",
+      };
+
+      mockContext.req.json = vi.fn().mockResolvedValue(chatRequest);
+
+      mockQuery.mockReturnValue({
+        [Symbol.asyncIterator]: async function* () {
+          yield {
+            type: "assistant",
+            message: { content: [{ type: "text", text: "うちやで。" }] },
+            session_id: "test-session",
+            parent_tool_use_id: null,
+          } as any;
+        },
+        interrupt: vi.fn(),
+        next: vi.fn(),
+        return: vi.fn(),
+        throw: vi.fn(),
+      } as any);
+
+      await handleChatRequest(mockContext, requestAbortControllers);
+
+      expect(mockQuery).toHaveBeenCalledWith({
+        prompt: "まーの純粋な発話",
+        options: expect.objectContaining({
+          appendSystemPrompt: "[interaction_context]\nphase=chat",
+          pathToClaudeCodeExecutable: "/path/to/claude-cli",
+        }),
+      });
+    });
+  });
 });

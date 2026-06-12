@@ -13,6 +13,7 @@ import { logger } from "../utils/logger.ts";
  * @param allowedTools - Optional array of allowed tool names
  * @param workingDirectory - Optional working directory for Claude execution
  * @param permissionMode - Optional permission mode for Claude execution
+ * @param appendSystemPrompt - Optional system context (e.g. sociality) separate from user message
  * @returns AsyncGenerator yielding StreamResponse objects
  */
 async function* executeClaudeCommand(
@@ -24,6 +25,7 @@ async function* executeClaudeCommand(
   allowedTools?: string[],
   workingDirectory?: string,
   permissionMode?: PermissionMode,
+  appendSystemPrompt?: string,
 ): AsyncGenerator<StreamResponse> {
   let abortController: AbortController;
 
@@ -50,6 +52,7 @@ async function* executeClaudeCommand(
         ...(allowedTools ? { allowedTools } : {}),
         ...(workingDirectory ? { cwd: workingDirectory } : {}),
         ...(permissionMode ? { permissionMode } : {}),
+        ...(appendSystemPrompt ? { appendSystemPrompt } : {}),
       },
     })) {
       // Debug logging of raw SDK messages with detailed content
@@ -113,6 +116,7 @@ export async function handleChatRequest(
           chatRequest.allowedTools,
           chatRequest.workingDirectory,
           chatRequest.permissionMode,
+          chatRequest.appendSystemPrompt,
         )) {
           const data = JSON.stringify(chunk) + "\n";
           controller.enqueue(new TextEncoder().encode(data));

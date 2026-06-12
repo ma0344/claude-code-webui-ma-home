@@ -1,6 +1,6 @@
 {
-  "name": "claude-code-webui",
-  "version": "0.1.56",
+  "name": "claude-code-webui-ma-home",
+  "version": "0.1.56-ma-home.1",
   "type": "module",
   "description": "Web-based interface for the Claude Code CLI with streaming chat interface",
   "keywords": [
@@ -26,7 +26,7 @@
   "homepage": "https://github.com/sugyan/claude-code-webui#readme",
   "main": "dist/cli/node.js",
   "bin": {
-    "claude-code-webui": "dist/cli/node.js"
+    "claude-code-webui-ma-home": "dist/cli/node.js"
   },
   "files": [
     "dist/",

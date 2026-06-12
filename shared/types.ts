@@ -11,6 +11,8 @@ export interface ChatRequest {
   allowedTools?: string[];
   workingDirectory?: string;
   permissionMode?: "default" | "plan" | "acceptEdits";
+  /** Appended to Claude Code system prompt (not stored in user message JSONL). */
+  appendSystemPrompt?: string;
 }
 
 export interface AbortRequest {
